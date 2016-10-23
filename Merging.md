@@ -13,8 +13,8 @@ $merge->addData('{"id": 10}');
 
 2:
 ```PHP
-$xml = new XmlMergable('path/to/file');
-$merge->addMergable($xml);
+$mergeableArray = new MergableArray(['name' => 'bill']);
+$merge->addMergable($mergeableArray);
 ```
 
 By default Consolidare ships with two mergeable strategies:
