@@ -1,3 +1,4 @@
+###Merging
 In order to merge "things" using Consolidare you must add them to a merge object
 
 ```PHP
