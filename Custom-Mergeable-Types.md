@@ -45,7 +45,7 @@ $mergeable2 = new ExampleMergeable($y);
 $merge = new Consolidare\Merge();
 $merge->mergeable($mergeable1);
 $merge->mergeable($mergeable2);
-$result = $merge->merge();
+$result = $merge->merge(Consolidare\MergeStrategy\MergeStrategyFactory::basic());
 
 $result->retrieve(); // ['name' => 'Address', 'value' => '2 Mitchel Drive']
 ```
