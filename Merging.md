@@ -26,10 +26,12 @@ However you are free (and encouraged) to create your own for specific project ne
 
 You can add as many mergeable objects to Consolidare and they will be merged in the order that you add them.
 
-Once all the mergeable data has been added you can call `merge()` to merge everything down into a single value. This returns a merged `Consolidare\Record\Record` object.
+Once all the mergeable data has been added you can call `merge(...)` to merge everything down into a single value. This returns a merged `Consolidare\Record\Record` object.
+
+`merge()` must take an instance of a `MergeStrategy`. This can either be constructed independently and passed in or you can use the `MergeStrategyFactory` to build you a basic one. The basic strategy works the same way `array_merge()` works. Always overwriting the oldest value with the newest version.
 
 ```PHP
-$record = $merge->merge();
+$record = $merge->merge(Consolidare\MergeStrategy\MergeStrategyFactory::basic());
 ```
 
 You can then call `retrieve()` on this object to return the result of your merge as a PHP array.
